@@ -18,6 +18,7 @@ import os
 import re
 import tarfile
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -263,6 +264,16 @@ def context(e):
 
 # ---------------------------------------------------------------- classify
 
+def _lookup(fetch, arg):
+    """Repo data, or None if it is gone: deleted (404) or taken down (451, e.g. DMCA)."""
+    try:
+        return fetch(arg)
+    except urllib.error.HTTPError as ex:
+        if ex.code == 451:
+            return None
+        raise
+
+
 def run_classify(gh, d, deadline=float("inf"), workers=4, limit=None):
     pending = [k for k, e in d["repos"].items()
                if e.get("classification") is None and not e.get("gone") and not e.get("removed")]
@@ -274,7 +285,7 @@ def run_classify(gh, d, deadline=float("inf"), workers=4, limit=None):
 
     def work(key):
         e = d["repos"][key]
-        data = gh.repo(e["full_name"])
+        data = _lookup(gh.repo, e["full_name"])
         if data is None:
             return key, None, None
         repo = slim(data)
@@ -292,7 +303,7 @@ def run_classify(gh, d, deadline=float("inf"), workers=4, limit=None):
                 e = d["repos"][key]
                 if repo is None:
                     e["gone"] = True
-                    print(f"  ? {e['full_name']}: not found on GitHub")
+                    print(f"  ? {e['full_name']}: not found on GitHub (deleted or taken down)")
                 else:
                     e.update({k: repo[k] for k in KEEP})
                     e["classification"] = c
@@ -326,7 +337,7 @@ def recheck(gh, d, limit):
     rel.sort(key=lambda e: e.get("last_checked") or "")
     ts = now_iso()
     for e in rel[:limit]:
-        data = gh.repo_by_id(e["id"]) if e.get("id") else gh.repo(e["full_name"])
+        data = _lookup(gh.repo_by_id, e["id"]) if e.get("id") else _lookup(gh.repo, e["full_name"])
         e["last_checked"] = ts
         if data is None:
             e["gone"] = True
