@@ -21,7 +21,7 @@ from crawler.github import GitHub, slim
 from crawler.report import render
 from crawler.curated import refresh as refresh_curated, render_curated
 from crawler.backfill import render_if_present as render_backfill
-from crawler import portmaster
+from crawler import openports, portmaster
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 WATCHLIST = os.path.join(ROOT, "data", "watchlist.json")
@@ -216,6 +216,15 @@ def main():
     print("Curated")
     refresh_curated(gh)
 
+    print("OpenPortsGames")
+    opg = openports.load()
+    try:
+        openports.update(gh, opg, 0 if args.no_classify else config.OPG_MAX_CLASSIFY, config.OPG_MAX_RECHECK)
+    except AuthError as ex:
+        sys.exit(f"::error::{ex}\nCheck the ANTHROPIC_API_KEY secret (and that API credits are linked).")
+    except Exception as ex:  # the weekly report still goes out
+        print(f"  ! OpenPortsGames skipped: {ex}")
+
     print("Promote")
     new, rising = promote(wl)
     print(f"  {len(new)} new candidates, {len(rising)} rising")
@@ -233,6 +242,9 @@ def main():
     render(new, rising, tracked, excluded, stats, os.path.join(BUILD, "index.html"), ported)
     render_curated(path=os.path.join(BUILD, "curated.html"))
     render_backfill(os.path.join(BUILD, "backfill.html"))
+    n, n_new, left = openports.render(opg, os.path.join(BUILD, "openports.html"), mark_shown=True)
+    print(f"  openports.html: {n} candidates, {n_new} new, {left} left to classify")
+    openports.save(opg)
     # Remember what each candidate looked like when shown, for next week's Rising.
     for e in new + rising:
         e["shown_stars"] = e["stars"]
@@ -242,7 +254,7 @@ def main():
     wl["runs"].append({"at": ts, "scanned": len(found), "new": len(new), "rising": len(rising), "classified": len(classified), "excluded": len(excluded)})
     del wl["runs"][:-52]
     save_watchlist(wl)
-    print("Done: build/index.html, build/curated.html")
+    print("Done: build/index.html, build/curated.html, build/openports.html")
 
 
 if __name__ == "__main__":

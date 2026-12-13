@@ -164,7 +164,7 @@ def render(new, rising, tracked, excluded, stats, path, ported=()):
 <body>
 <div class="wrap">
   <h1>PortMaster <span>Trending</span></h1>
-  <p class="meta">New GitHub projects that could be ported to retro handhelds, sorted by Claude. Updated {now}. See also the <a href="curated.html" style="color:var(--acc)">hand-picked candidates</a> checked against firmware limits, and the <a href="backfill.html" style="color:var(--acc)">backfill</a> of older and smaller projects from the last six years.</p>
+  <p class="meta">New GitHub projects that could be ported to retro handhelds, sorted by Claude. Updated {now}. See also the <a href="curated.html" style="color:var(--acc)">hand-picked candidates</a> checked against firmware limits, the <a href="backfill.html" style="color:var(--acc)">backfill</a> of older and smaller projects from the last six years, and <a href="openports.html" style="color:var(--acc)">PC ports from OpenPortsGames</a>.</p>
   <div class="stats">
     <div class="stat"><b>{stats['scanned']}</b><span>repos scanned</span></div>
     <div class="stat"><b>{stats['classified']}</b><span>classified this run</span></div>

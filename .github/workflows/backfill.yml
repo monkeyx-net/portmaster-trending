@@ -65,6 +65,7 @@ jobs:
       - name: Build site
         run: |
           python -c "from crawler.curated import render_curated; render_curated()"
+          python openports.py --render-only
           curl -fsSL https://monkeyx-net.github.io/portmaster-trending/ -o build/index.html
 
       - uses: actions/configure-pages@v5

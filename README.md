@@ -25,6 +25,17 @@ python backfill.py --max-minutes 60     # resume, stop after an hour
 python backfill.py --render-only        # rebuild build/backfill.html
 ```
 
+## OpenPortsGames
+
+[OpenPortsGames](https://openportsgames.com/en/pc/) catalogues PC ports of console and PC games: decompilations, static recompilations, reimplementations and source ports. Its catalogue is open data (CC BY 4.0) in [Kymie131/openportsgames](https://github.com/Kymie131/openportsgames), one file per port, so `crawler/openports.py` reads that instead of scraping the site. Each weekly run downloads the repo, keeps the entries the site lists under PC (games with a Windows, Linux or macOS build) that link a GitHub repo, and classifies repos it has not seen with Claude. What OpenPortsGames says about each port (port type, original system, status and notes such as GPU requirements) is passed to the classifier along with the README. Results are published at https://monkeyx-net.github.io/portmaster-trending/openports.html, with filters for port type, original system, portability and game data, a **new** tag for entries added since the previous weekly report, and a collapsed table of the repos Claude rejected.
+
+Progress is kept in [`data/openports.json`](data/openports.json). Verdicts the weekly crawl or the backfill already made are reused. The weekly run classifies at most `OPG_MAX_CLASSIFY` (200) new repos and refreshes the stars of `OPG_MAX_RECHECK` (150) candidates. For the first pass over the ~3,200-repo catalogue (about 2,300 left after reuse, roughly $1 of Haiku calls), run the **OpenPortsGames** workflow from the Actions tab until its log says `0 left to classify`.
+
+```sh
+python openports.py --max-minutes 60    # resume, stop after an hour
+python openports.py --render-only       # rebuild build/openports.html
+```
+
 ## Ports already on PortMaster
 
 Every page hides projects that PortMaster already ships. Each run downloads PortMaster's [`ports.json`](https://github.com/PortsMaster/PortMaster-Info/blob/main/ports.json) (`crawler/portmaster.py`) and matches a repo to a port when the port's description, store entry or URL links to that GitHub repo (install instructions are skipped, since they often link tools), or when the repo name equals the port's title, its title without a trailing `(...)`, or its zip name, ignoring case and punctuation. Hidden repos are listed in a collapsed **Already on PortMaster** table on each page, showing the port they matched, so wrong matches are easy to spot. If the download fails, nothing is hidden.

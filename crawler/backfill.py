@@ -295,13 +295,14 @@ def render(d, path):
 .tag.sdl {{ color:var(--ok); border-color:#2f5a3c; }}
 .tools select, .tools label {{ background:var(--panel); border:1px solid var(--line); color:var(--dim); border-radius:8px; padding:5px 8px; font:13px system-ui,sans-serif; }}
 .tools label {{ display:flex; gap:5px; align-items:center; cursor:pointer; }}
+.tools label input {{ flex:none; }}
 #more {{ display:block; margin:18px auto; background:var(--panel); border:1px solid var(--line); color:var(--fg); border-radius:8px; padding:8px 18px; cursor:pointer; font:inherit; }}
 nav a {{ color:var(--acc); margin-right:14px; }}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav><a href="./">← Weekly report</a><a href="curated.html">Hand-picked candidates</a></nav>
+  <nav><a href="./">← Weekly report</a><a href="curated.html">Hand-picked candidates</a><a href="openports.html">OpenPortsGames</a></nav>
   <h1>PortMaster <span>Backfill</span></h1>
   <p class="meta">Every GitHub repo created since {esc(s.get('since'))} (about {esc(years)} years) with {esc(s.get('min_stars'))}+ stars that matched SDL and game searches (including SDL mentions in READMEs), sorted by Claude. Unlike the weekly report, this includes older and smaller projects.{esc(progress)} Updated {now}.</p>
   <div class="stats">

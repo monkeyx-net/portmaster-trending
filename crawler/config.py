@@ -32,6 +32,13 @@ RISING_MIN_GAIN = 10
 RISING_MIN_RATIO = 0.5
 RISING_HIGH_GAIN = 50
 
+# OpenPortsGames (crawler/openports.py): new catalogue repos classified per
+# weekly run (each costs two GitHub API calls and one Claude call), and
+# candidates whose stars are refreshed per run. The OpenPortsGames workflow
+# clears a bigger backlog.
+OPG_MAX_CLASSIFY = 200
+OPG_MAX_RECHECK = 150
+
 # GitHub search qualifiers. "{since}" is replaced with the lookback date.
 SEARCH_QUERIES = [
     "topic:sdl2 created:>{since}",

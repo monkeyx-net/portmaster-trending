@@ -88,7 +88,9 @@ def _call(payload, api_key, retries=4):
             raise RuntimeError(f"Claude API error {e.code}: {detail}") from e
 
 
-def classify(repo, readme, api_key=None):
+def classify(repo, readme, api_key=None, extra=None):
+    """`extra` is optional context from another catalogue (e.g. OpenPortsGames),
+    added before the README."""
     api_key = (api_key or os.environ["ANTHROPIC_API_KEY"]).strip()
     info = (
         f"Repository: {repo['full_name']}\n"
@@ -97,7 +99,8 @@ def classify(repo, readme, api_key=None):
         f"Topics: {', '.join(repo.get('topics') or []) or '(none)'}\n"
         f"License: {repo.get('license') or 'none'}\n"
         f"Stars: {repo.get('stars')}  Created: {repo.get('created_at')}\n\n"
-        f"README (truncated):\n<readme>\n{readme or '(no README)'}\n</readme>"
+        + (f"{extra}\n\n" if extra else "")
+        + f"README (truncated):\n<readme>\n{readme or '(no README)'}\n</readme>"
     )
     payload = {
         "model": CLAUDE_MODEL,
