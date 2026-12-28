@@ -42,8 +42,8 @@
    "project": "JA2 Stracciatella",
    "game": "Jagged Alliance 2",
    "github": "ja2-stracciatella/ja2-stracciatella",
-   "stars": 557,
-   "last_commit": "2026-12-21",
+   "stars": 559,
+   "last_commit": "2026-12-28",
    "fit": 5,
    "status": "Open suggestion",
    "cfw": [
@@ -97,7 +97,7 @@
    "project": "Vanilla Conquer: Tiberian Dawn",
    "game": "Command & Conquer",
    "github": "TheAssemblyArmada/Vanilla-Conquer",
-   "stars": 485,
+   "stars": 487,
    "last_commit": "2026-11-18",
    "fit": 4,
    "status": "Check first",
@@ -117,8 +117,8 @@
    "project": "OpenLoco",
    "game": "Chris Sawyer's Locomotion",
    "github": "OpenLoco/OpenLoco",
-   "stars": 1994,
-   "last_commit": "2026-12-21",
+   "stars": 2003,
+   "last_commit": "2026-12-25",
    "fit": 4,
    "status": "Not found",
    "cfw": [
@@ -142,8 +142,8 @@
    "project": "LEGO Island (isle-portable)",
    "game": "LEGO Island 1.1 (EN)",
    "github": "isledecomp/isle-portable",
-   "stars": 1119,
-   "last_commit": "2026-12-21",
+   "stars": 1124,
+   "last_commit": "2026-12-28",
    "fit": 4,
    "status": "Open suggestion",
    "cfw": [
@@ -177,8 +177,8 @@
    "project": "Akhenaten",
    "game": "Pharaoh + Cleopatra",
    "github": "dalerank/Akhenaten",
-   "stars": 554,
-   "last_commit": "2026-12-20",
+   "stars": 561,
+   "last_commit": "2026-12-28",
    "fit": 4,
    "status": "Not found",
    "cfw": [
@@ -218,7 +218,7 @@
    "project": "OpenJK",
    "game": "Jedi Academy / Jedi Outcast",
    "github": "JACoders/OpenJK",
-   "stars": 2363,
+   "stars": 2365,
    "last_commit": "2026-12-01",
    "fit": 3,
    "status": "Not found",
@@ -315,8 +315,8 @@
    "project": "KeeperFX",
    "game": "Dungeon Keeper",
    "github": "dkfans/keeperfx",
-   "stars": 1079,
-   "last_commit": "2026-12-20",
+   "stars": 1087,
+   "last_commit": "2026-12-26",
    "fit": 2,
    "status": "Rejected suggestion",
    "cfw": [
@@ -349,7 +349,7 @@
    "project": "OpenRA",
    "game": "C&C, Red Alert, Dune 2000",
    "github": "OpenRA/OpenRA",
-   "stars": 17998,
+   "stars": 18037,
    "last_commit": "2026-12-20",
    "fit": 2,
    "status": "Open suggestion",
@@ -379,8 +379,8 @@
    "project": "Metroid Prime Hunters Recomp",
    "game": "Metroid Prime Hunters (DS)",
    "github": "mstan/MetroidPrimeHuntersRecomp",
-   "stars": 300,
-   "last_commit": "2026-12-07",
+   "stars": 303,
+   "last_commit": "2026-12-26",
    "fit": 2,
    "status": "Not found",
    "cfw": [
@@ -428,8 +428,8 @@
    "project": "TRX",
    "game": "Tomb Raider I-III",
    "github": "LostArtefacts/TRX",
-   "stars": 1061,
-   "last_commit": "2026-12-21",
+   "stars": 1069,
+   "last_commit": "2026-12-28",
    "fit": 1,
    "status": "Not found",
    "cfw": [
@@ -449,8 +449,8 @@
    "project": "The Force Engine",
    "game": "Dark Forces",
    "github": "luciusDXL/TheForceEngine",
-   "stars": 1201,
-   "last_commit": "2026-11-28",
+   "stars": 1202,
+   "last_commit": "2026-12-27",
    "fit": 1,
    "status": "Rejected suggestion",
    "cfw": [
@@ -480,7 +480,7 @@
    "project": "OpenTESArena",
    "game": "The Elder Scrolls: Arena",
    "github": "afritz1/OpenTESArena",
-   "stars": 1472,
+   "stars": 1470,
    "last_commit": "2026-12-18",
    "fit": 1,
    "status": "Open suggestion",
@@ -741,6 +741,6 @@
    "https://github.com/PortsMaster-MV/PortMaster-MV-New/tree/main/ports/melee"
   ]
  ],
- "repo_stats_checked": "2026-12-21",
- "suggestions_checked": "2026-12-21"
+ "repo_stats_checked": "2026-12-28",
+ "suggestions_checked": "2026-12-28"
 }
